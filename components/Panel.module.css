@@ -5,15 +5,87 @@
   padding: var(--space-3);
 }
 
-.title {
-  margin: 0 0 var(--space-3);
+/* Panel header: start-year readout + its per-panel slider. */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.startLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.startYear {
   font-size: var(--font-size-lg);
   font-weight: 600;
+  color: var(--color-text);
+}
+
+.startSlider {
+  width: 100%;
+  accent-color: var(--color-accent);
 }
 
 .chart {
   width: 100%;
   height: 220px;
+}
+
+/* Final value + max drawdown readouts beneath the chart. */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-2);
+  border-radius: var(--radius);
+}
+
+.statLabel {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.statValue {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.statNegative {
+  color: var(--color-negative);
+}
+
+/* Custom hover tooltip. */
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-2);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.tooltipYear {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.tooltipValue {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 /* Disabled panel: the holding window ran past the available data. Same height
@@ -48,4 +120,8 @@
 .chart :global(.recharts-cartesian-axis-tick-value) {
   fill: var(--color-text-muted);
   font-size: var(--font-size-xs);
+}
+
+.chart :global(.recharts-tooltip-cursor) {
+  stroke: var(--color-text-muted);
 }
