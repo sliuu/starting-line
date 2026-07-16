@@ -1,0 +1,91 @@
+/* =========================================================================
+   Design tokens — the ONLY place raw values (hex, px, font names) may appear.
+   Every component must reference these via var() so the whole look can be
+   re-themed by editing this one block later. Values are provisional; tune later.
+   ========================================================================= */
+:root {
+  /* surfaces */
+  --color-bg: #2b1416;
+  --color-surface: #3a1e21;
+  --color-surface-2: #4a282c;
+
+  /* text */
+  --color-text: #f2e8e4;
+  --color-text-muted: #b89b96;
+  --color-accent: #e0a878;
+
+  /* data lines (avoid red/green — colorblind-safer) */
+  --color-line-1: #e0a878;   /* primary series */
+  --color-line-2: #6db1c4;   /* second series */
+  --color-line-3: #c88a9a;   /* third series */
+  --color-baseline: #7a5c5f; /* $10k reference line */
+  --color-negative: #cf7b6b; /* underwater / drawdown emphasis */
+
+  /* type */
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+
+  /* shape */
+  --radius: 8px;
+  --radius-lg: 12px;
+  --border: 1px solid var(--color-surface-2);
+  --border-muted: 1px solid var(--color-text-muted);
+}
+
+/* =========================================================================
+   Minimal reset + base — kept intentionally small for v1.
+   ========================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+.page h1 {
+  font-size: var(--font-size-xl);
+  margin: 0 0 var(--space-2);
+}
+
+.tagline {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  margin: 0;
+}
+
+/* Holds the comparison panels. One column for now; step 4 makes it three. */
+.panels {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}

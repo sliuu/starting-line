@@ -1,0 +1,12 @@
+[
+  { "year": 2000, "stock":  0.10, "bond": 0.05, "inflation": 0.03 },
+  { "year": 2001, "stock": -0.10, "bond": 0.05, "inflation": 0.02 },
+  { "year": 2002, "stock":  0.20, "bond": 0.04, "inflation": 0.03 },
+  { "year": 2003, "stock":  0.10, "bond": 0.05, "inflation": 0.02 },
+  { "year": 2004, "stock": -0.05, "bond": 0.06, "inflation": 0.03 },
+  { "year": 2005, "stock":  0.15, "bond": 0.04, "inflation": 0.02 },
+  { "year": 2006, "stock":  0.10, "bond": 0.05, "inflation": 0.03 },
+  { "year": 2007, "stock":  0.05, "bond": 0.06, "inflation": 0.02 },
+  { "year": 2008, "stock": -0.20, "bond": 0.10, "inflation": 0.01 },
+  { "year": 2009, "stock":  0.25, "bond": 0.03, "inflation": 0.02 }
+]
