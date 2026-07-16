@@ -83,9 +83,16 @@ body {
   margin: 0;
 }
 
-/* Holds the comparison panels. One column for now; step 4 makes it three. */
+/* Holds the comparison panels: three across on desktop, stacked on mobile. */
 .panels {
   margin-top: var(--space-5);
   display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
 }

@@ -16,6 +16,19 @@
   height: 220px;
 }
 
+/* Disabled panel: the holding window ran past the available data. Same height
+   as the chart so the grid row stays aligned. */
+.empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
 /* Recharts draws its SVG with color set as attributes, where var() does not
    resolve. We override those colors here via CSS so every color still comes
    from a design token — no raw values leak into the component. :global() opts
