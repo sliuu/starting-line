@@ -14,7 +14,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      {/* Browser extensions (e.g. ColorZilla) inject attributes onto <body>
+          before React hydrates, which trips the hydration warning. Suppressing
+          it here is the sanctioned fix and is scoped to this one element — it
+          does NOT propagate to children, so real hydration bugs in the app
+          still surface. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

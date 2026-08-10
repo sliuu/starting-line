@@ -5,12 +5,12 @@
   padding: var(--space-3);
 }
 
-/* Panel header: start-year readout + its per-panel slider. */
-.header {
+/* Year control: start-year readout + its per-panel slider, at the card bottom. */
+.yearControl {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin-bottom: var(--space-3);
+  margin-top: var(--space-3);
 }
 
 .startLabel {
@@ -19,13 +19,28 @@
 }
 
 .startYear {
-  font-size: var(--font-size-lg);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
   color: var(--color-text);
 }
 
+/* Track flanked by its min/max bounds. */
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bound {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .startSlider {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   accent-color: var(--color-accent);
 }
 
@@ -34,21 +49,40 @@
   height: 220px;
 }
 
-/* Final value + max drawdown readouts beneath the chart. */
-.stats {
+/* Disabled panel: the holding window ran past the available data. Same height
+   as the chart so the grid row stays aligned. */
+.empty {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
 }
 
-.stat {
+/* Stat readouts at the top of the card, centered. Final value is the
+   headline; drawdown is secondary beneath it. */
+.stats {
+  margin-bottom: var(--space-3);
+}
+
+.statPrimary {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: var(--space-1);
   padding: var(--space-2) var(--space-3);
   background: var(--color-surface-2);
   border-radius: var(--radius);
+}
+
+.statSecondary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
 }
 
 .statLabel {
@@ -56,14 +90,19 @@
   color: var(--color-text-muted);
 }
 
-.statValue {
-  font-size: var(--font-size-lg);
-  font-weight: 600;
+/* The biggest thing in the panel — the number the whole tool exists to compare. */
+.statHero {
+  font-size: var(--font-size-xl);
+  font-weight: 650;
   color: var(--color-text);
+  line-height: 1.2;
 }
 
 .statNegative {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
   color: var(--color-negative);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom hover tooltip. */
@@ -88,19 +127,6 @@
   color: var(--color-text);
 }
 
-/* Disabled panel: the holding window ran past the available data. Same height
-   as the chart so the grid row stays aligned. */
-.empty {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  margin: 0;
-  padding: 0 var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  text-align: center;
-}
-
 /* Recharts draws its SVG with color set as attributes, where var() does not
    resolve. We override those colors here via CSS so every color still comes
    from a design token — no raw values leak into the component. :global() opts
@@ -113,13 +139,19 @@
   stroke: var(--color-baseline);
 }
 
+/* Grid, axis line, and tick marks: recessive hairlines, one step off-surface. */
 .chart :global(.recharts-cartesian-grid line) {
-  stroke: var(--color-surface-2);
+  stroke: var(--color-grid);
+}
+
+.chart :global(.recharts-cartesian-axis line) {
+  stroke: var(--color-grid);
 }
 
 .chart :global(.recharts-cartesian-axis-tick-value) {
   fill: var(--color-text-muted);
   font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
 }
 
 .chart :global(.recharts-tooltip-cursor) {

@@ -4,30 +4,35 @@
    re-themed by editing this one block later. Values are provisional; tune later.
    ========================================================================= */
 :root {
-  /* surfaces */
-  --color-bg: #2b1416;
-  --color-surface: #3a1e21;
-  --color-surface-2: #4a282c;
+  /* surfaces — warm paper / editorial */
+  --color-bg: #f5f2ea;        /* page plane: cream paper */
+  --color-surface: #efeadf;   /* faintly darker paper for any nested block */
+  --color-surface-2: #e6e0d2; /* nested surfaces */
 
   /* text */
-  --color-text: #f2e8e4;
-  --color-text-muted: #b89b96;
-  --color-accent: #e0a878;
+  --color-text: #1a1a1a;      /* near-black ink */
+  --color-text-muted: #6f6a60; /* captions, min/max labels */
+  --color-accent: #7a1f1f;    /* deep maroon: sliders, rules, negative emphasis */
 
-  /* data lines (avoid red/green — colorblind-safer) */
-  --color-line-1: #e0a878;   /* primary series */
-  --color-line-2: #6db1c4;   /* second series */
-  --color-line-3: #c88a9a;   /* third series */
-  --color-baseline: #7a5c5f; /* $10k reference line */
-  --color-negative: #cf7b6b; /* underwater / drawdown emphasis */
+  /* data + chart chrome */
+  --color-line-1: #1a1a1a;   /* chart line: ink on paper */
+  --color-line-2: #1a1a1a;   /* reserved */
+  --color-line-3: #1a1a1a;   /* reserved */
+  --color-baseline: #b8b0a0; /* reference line */
+  --color-negative: #7a1f1f; /* loss / lowest-point emphasis */
+  --color-grid: #ddd6c8;     /* hairline gridlines, axis lines */
 
-  /* type */
-  --font-body: system-ui, -apple-system, sans-serif;
+  /* type — serif editorial. Didot leads for the high-contrast display look on
+     macOS; graceful fallback to Georgia elsewhere. */
+  --font-body: Georgia, "Times New Roman", serif;
+  --font-display: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --font-size-3xl: 3rem;
 
   /* spacing */
   --space-1: 4px;
@@ -35,10 +40,12 @@
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 40px;
+  --space-6: 80px; /* generous gaps between story beats */
 
   /* shape */
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --radius-full: 999px;
   --border: 1px solid var(--color-surface-2);
   --border-muted: 1px solid var(--color-text-muted);
 }
@@ -66,26 +73,44 @@ body {
   line-height: 1.5;
 }
 
-.page {
+/* Shared width constraint for every band's content. */
+.container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4);
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
 }
 
-.page h1 {
-  font-size: var(--font-size-xl);
+/* Header band: its own surface, visibly a different section from the meat. */
+.siteHeader {
+  background: var(--color-surface);
+  border-bottom: var(--border);
+  padding: var(--space-5) 0;
+}
+
+.siteHeader h1 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+  letter-spacing: 0.01em;
   margin: 0 0 var(--space-2);
 }
 
 .tagline {
   color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   margin: 0;
+  max-width: 52ch;
+}
+
+/* The meat: sits directly on the darker page plane. */
+.siteMain {
+  padding: var(--space-5) 0;
 }
 
 /* Holds the comparison panels: three across on desktop, stacked on mobile. */
 .panels {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-3);

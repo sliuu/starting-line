@@ -1,0 +1,21 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 800ms ease,
+    transform 800ms ease;
+}
+
+.shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect users who prefer less motion: show instantly, no rise. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

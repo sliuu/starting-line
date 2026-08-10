@@ -1,0 +1,68 @@
+/* Quiet, muted, generous top spacing. A full-width band on its own surface —
+   visibly a different section from the meat. The two elements to protect if it
+   ever feels heavy: the data/methodology credit and the GitHub link. */
+.footer {
+  margin-top: var(--space-5);
+  background: var(--color-surface);
+  border-top: var(--border);
+  padding: var(--space-5) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.thesis {
+  font-family: var(--font-display);
+  font-size: var(--font-size-base);
+  font-style: italic;
+  color: var(--color-text);
+  max-width: 60ch;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 72ch;
+}
+
+.methodology summary {
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.methodology[open] summary {
+  margin-bottom: var(--space-1);
+}
+
+.methodology p {
+  max-width: 68ch;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.disclaimer {
+  font-size: var(--font-size-xs);
+}

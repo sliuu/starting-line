@@ -34,12 +34,12 @@ const DEFAULT_START_YEARS = [1960, 1980, 2000]; // three distinct eras
  * returns compound, a blended allocation can exceed both the all-stock and
  * all-bond paths, so we must actually sweep the allocations.
  */
-function envelopeYDomain(
+function envelopeYScale(
   startYears: number[],
   years: number,
   real: boolean,
   baseline: number,
-): [number, number] {
+): { domain: [number, number]; ticks: number[] } {
   let min = baseline;
   let max = baseline;
   for (let pct = 0; pct <= 100; pct++) {
@@ -59,11 +59,20 @@ function envelopeYDomain(
       }
     }
   }
-  const pad = (max - min) * 0.05;
-  return [
-    Math.floor((min - pad) / 1000) * 1000,
-    Math.ceil((max + pad) / 1000) * 1000,
-  ];
+
+  // Round the bounds outward to a "nice" tick step (1/2/2.5/5 × 10^n) chosen so
+  // the axis gets 3–6 clean ticks. The floor is clamped at $0 — a buy-and-hold
+  // balance can't go negative, so the axis must not imply it can.
+  const span = max - min;
+  const rawStep = span / 4;
+  const mag = 10 ** Math.floor(Math.log10(rawStep));
+  const step =
+    [1, 2, 2.5, 5, 10].find((m) => rawStep <= m * mag)! * mag;
+  const lo = Math.max(0, Math.floor(min / step) * step);
+  const hi = Math.ceil(max / step) * step;
+  const ticks: number[] = [];
+  for (let t = lo; t <= hi + step / 2; t += step) ticks.push(t);
+  return { domain: [lo, hi], ticks };
 }
 
 export default function Explorer() {
@@ -108,8 +117,8 @@ export default function Explorer() {
 
   // Stable across allocation drags: depends on start years + horizon + real, so
   // the sweep is memoized on those (INITIAL is constant).
-  const yDomain = useMemo(
-    () => envelopeYDomain(startYears, years, real, INITIAL),
+  const yScale = useMemo(
+    () => envelopeYScale(startYears, years, real, INITIAL),
     [startYears, years, real],
   );
 
@@ -134,7 +143,8 @@ export default function Explorer() {
             onStartYear={(year) => handleStartYear(i, year)}
             result={p.result}
             baseline={INITIAL}
-            yDomain={yDomain}
+            yDomain={yScale.domain}
+            yTicks={yScale.ticks}
           />
         ))}
       </div>
